@@ -11,7 +11,6 @@
   library(patchwork)
   library(ggthemes)
 
-  source("../../R_Projects/Functions/Function_Find_Overlaps.R")
 
 ## Arguments
 #     1. file: Diff peaks smgstats diff --mods. Can be a file path or a data frame
