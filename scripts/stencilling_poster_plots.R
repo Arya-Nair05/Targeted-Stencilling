@@ -16,6 +16,8 @@
   library(pheatmap)
   library(parallel)
   library(sparseMatrixStats)
+  library(patchwork)
+  library(ggthemes)
 
 ## function
   source("functions/bed_overlaps.R")
@@ -194,7 +196,7 @@
   mods_thresh <- 1e-4
   fire_thresh <- 0.01
   
-  sig_mods <- filter_and_plot_mods(file = mods_df,
+  sig_mods <- filter_and_plot_mods(file_df = mods_df,
                                    mods_thresh = mods_thresh,
                                    fire_thresh = fire_thresh,
                                    discrete_fdr = TRUE,
@@ -301,7 +303,7 @@
 # Comparison with scATAC markers:
 #--------------------------------------------------------------------------------------------------
 ## loading scATAC markers:
-  sc_atac <- read.csv("SC_KO_vs_WT_markers.csv")
+  sc_atac <- read.csv("data/SC_KO_vs_WT_markers.csv")
   
 ## filtering significant scATAC markers:
   padj <- 1e-3
